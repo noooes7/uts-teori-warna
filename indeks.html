@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teori Warna untuk Desain Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--h:220;--bg:#f3f5f8;--card:#fff;--ink:#14213d;--mut:#55607a;--line:#d5dbe6;--ac:hsl(var(--h) 72% 42%);--acs:hsl(var(--h) 72% 94%);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#18233b;--ink:#eef2fa;--mut:#a5b0c8;--line:#2d3b5a;--ac:hsl(var(--h) 80% 68%);--acs:hsl(var(--h) 40% 20%)}}
+*{box-sizing:inherit}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;line-height:1.5}
+.slide{position:absolute;inset:calc(36px + env(safe-area-inset-top,0px)) 0 calc(104px + env(safe-area-inset-bottom,0px));padding:clamp(18px,4vw,56px) clamp(18px,7vw,110px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s,transform .35s,visibility .35s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-24px)}
+h1{font-size:clamp(34px,7vw,78px);line-height:1.02;margin:0 0 16px;font-weight:800;letter-spacing:-.02em;max-width:14ch}
+h2{font-size:clamp(26px,4vw,44px);margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+p,li{font-size:clamp(15px,1.8vw,19px);max-width:62ch}
+.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 4px;font-size:19px}.card p{margin:0;font-size:15px;color:var(--mut)}
+.bar{display:flex;height:clamp(60px,12vh,110px);border-radius:12px;overflow:hidden;margin:18px 0;max-width:720px}
+.bar i{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px}
+button.on,button:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+:where(button,input,summary):focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut);font-size:15px}
+details[open]{border-color:var(--ac);background:var(--acs)}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}.row>*{flex:1 1 280px}
+.sw{height:clamp(120px,24vh,200px);border-radius:14px;border:1px solid var(--line)}
+label{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}label span{width:22px;font-weight:600}
+input[type=range]{flex:1;accent-color:var(--ac)}
+input[type=color]{width:56px;height:38px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px}
+code{background:var(--acs);padding:2px 8px;border-radius:6px;font-size:15px}
+.hx{width:104px;font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-transform:uppercase}
+.ok{color:#0a7a3d;font-weight:600}.no{color:#b3261e;font-weight:600}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#6fdc9a}:root:not([data-theme="light"]) .no{color:#ff9a92}}
+.q button{display:block;width:100%;text-align:left;border-radius:10px;margin:6px 0;max-width:560px}
+.q button.right{background:#0a7a3d;border-color:#0a7a3d;color:#fff}.q button.wrong{background:#b3261e;border-color:#b3261e;color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;height:56px;padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:center;gap:12px;padding-inline:clamp(14px,4vw,40px);background:var(--card);border-top:1px solid var(--line)}
+nav .bt{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}nav .bt b{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+nav span{font-size:14px;color:var(--mut);min-width:48px;text-align:center}
+:root{--glass:rgba(255,255,255,.66);--gb:rgba(255,255,255,.75);--w1:hsl(var(--h) 80% 86%);--w2:hsl(calc(var(--h) + 70) 80% 90%);--lp:rgba(236,241,250,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(28,38,64,.6);--gb:rgba(255,255,255,.14);--w1:hsl(var(--h) 55% 24%);--w2:hsl(calc(var(--h) + 70) 50% 18%);--lp:rgba(10,16,32,.62)}}
+body{background:radial-gradient(1100px 700px at 12% -10%,var(--w1),transparent 62%),radial-gradient(900px 650px at 105% 105%,var(--w2),transparent 60%),var(--bg)}
+#mbar{position:fixed;top:0;left:0;right:0;height:calc(32px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;display:flex;align-items:center;gap:14px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-bottom:1px solid var(--gb);font-size:13px;z-index:40}
+.tl{display:flex;gap:8px}.tl button{width:12px;height:12px;padding:0;border:0;border-radius:50%}
+.app{font-weight:800}
+.mi{background:none;border:0;border-radius:6px;padding:2px 10px;font-size:13px;color:var(--ink)}
+.mi:hover{background:var(--acs);color:var(--ink)}
+#cnt{margin-left:auto;color:var(--mut)}
+.pbar{position:absolute;left:0;right:0;bottom:-1px;height:2px}.pbar b{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+@media(max-width:600px){.tl{display:none}}
+#dock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:flex-end;gap:8px;padding:8px 12px 10px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--gb);border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.18);z-index:40}
+@media(min-width:900px){#dock{overflow:visible}}
+.ic{position:relative;flex:none;width:44px;height:44px;border-radius:11px;border:0;padding:0;font-size:22px;display:grid;place-items:center;color:#fff;transform:scale(var(--s,1));transform-origin:50% 100%;transition:transform .12s;box-shadow:0 2px 6px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.ic:hover{color:#fff}.ic.nv:not(#lp){background:var(--card);color:var(--ink);font-size:24px}
+.ic.cur::after{content:"";position:absolute;bottom:-8px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.ic::before{content:attr(data-l);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--gb);color:var(--ink);font-size:13px;padding:3px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
+.ic:hover::before,.ic:focus-visible::before{opacity:1}
+.sep{flex:none;width:1px;align-self:stretch;margin:2px 4px;background:var(--line)}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:22px;padding:calc(56px + env(safe-area-inset-top,0px)) 20px 120px;overflow-y:auto;background:var(--lp);backdrop-filter:blur(36px) saturate(1.5);-webkit-backdrop-filter:blur(36px) saturate(1.5);opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .25s,transform .25s,visibility .25s;z-index:30}
+#menu.open{opacity:1;visibility:visible;transform:none}
+#sr{width:min(300px,80vw);padding:8px 14px;border-radius:10px;border:1px solid var(--gb);background:var(--glass);color:var(--ink);font:inherit;font-size:15px;text-align:center}
+#ml{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:26px 14px;width:min(880px,100%)}
+#ml li{max-width:none}
+#ml button{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;background:none;border:0;padding:8px 4px;border-radius:14px;font-size:14px;line-height:1.25;color:var(--ink);text-align:center}
+#ml button:hover{background:rgba(127,127,127,.18);color:var(--ink)}
+#ml .big{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font-size:32px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+#ml button.cur .big{outline:3px solid var(--ac);outline-offset:3px}
+#bd{display:none}
+#bd.open{opacity:1;visibility:visible}
+.dots{display:none;gap:6px}
+.dot{width:12px;height:12px;padding:0;border-radius:50%}
+@media(min-width:760px){.dots{display:flex}}
+@media(prefers-reduced-motion:reduce){.slide,.pbar b,#menu,.ic{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="slide on" aria-label="Judul">
+<h1>Teori Warna untuk Desain Digital</h1>
+<p class="sub">Presentasi interaktif · Proyek UTS Multimedia (IF562528)</p>
+<div class="bar" aria-hidden="true"><i style="background:hsl(0 75% 50%)"></i><i style="background:hsl(40 90% 52%)"></i><i style="background:hsl(120 55% 42%)"></i><i style="background:hsl(200 80% 48%)"></i><i style="background:hsl(270 60% 52%)"></i></div>
+<p>Amir Muhsinnazar · NPM 1412240019 · TIF C · Universitas PGRI Ronggolawe Tuban</p>
+<p class="sub">Tekan panah kanan atau tombol “Lanjut” untuk mulai. Warna aksen seluruh slide bisa kamu ubah di slide 6.</p>
+</section>
+
+<section class="slide" aria-label="Tujuan">
+<h2>Apa yang akan kamu pelajari</h2>
+<p class="sub">Setelah presentasi ini, kamu bisa:</p>
+<div class="grid">
+<div class="card"><h3>Membedakan model warna</h3><p>RGB, CMYK, dan HSL: kapan masing-masing dipakai.</p></div>
+<div class="card"><h3>Menyusun palet harmonis</h3><p>Komplementer, analog, dan triadik dari satu warna dasar.</p></div>
+<div class="card"><h3>Menjaga keterbacaan</h3><p>Memeriksa rasio kontras sesuai standar WCAG.</p></div>
+<div class="card"><h3>Menerapkan di kasus nyata</h3><p>Membaca pilihan warna pada produk digital terkenal.</p></div>
+</div>
+</section>
+
+<section class="slide" aria-label="Mengapa warna penting">
+<h2>Warna bekerja sebelum teks dibaca</h2>
+<p class="sub">Pengguna menilai tampilan dalam hitungan detik. Warna membentuk kesan pertama itu.</p>
+<div class="grid">
+<div class="card"><h3>Mengarahkan perhatian</h3><p>Tombol utama harus langsung terlihat dibanding elemen lain.</p></div>
+<div class="card"><h3>Menyampaikan makna</h3><p>Merah untuk bahaya, hijau untuk berhasil, kuning untuk peringatan.</p></div>
+<div class="card"><h3>Membangun identitas</h3><p>Satu warna konsisten membuat merek mudah dikenali.</p></div>
+</div>
+</section>
+
+<section class="slide" aria-label="Model warna">
+<h2>Tiga model warna</h2>
+<p class="sub">Klik salah satu untuk melihat penjelasannya.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap" id="mtabs" role="tablist">
+<button class="on" data-k="0">RGB</button><button data-k="1">CMYK</button><button data-k="2">HSL</button></div>
+<div class="card" style="margin-top:14px;max-width:720px"><h3 id="mt"></h3><p id="mp" style="font-size:17px"></p><p id="mc" style="margin-top:10px"></p></div>
+</section>
+
+<section class="slide" aria-label="Pencampur RGB">
+<h2>Coba campur warna RGB</h2>
+<p class="sub">Geser tiga slider. Layar menyusun warna dengan menambah cahaya merah, hijau, dan biru.</p>
+<div class="row">
+<div><div class="sw" id="rsw" style="display:grid;place-items:center;font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:.02em"></div></div>
+<div>
+<label><span>R</span><input type="range" id="r" min="0" max="255" value="20" aria-label="Merah"><output id="ro"></output></label>
+<label><span>G</span><input type="range" id="g" min="0" max="255" value="90" aria-label="Hijau"><output id="go"></output></label>
+<label><span>B</span><input type="range" id="b" min="0" max="255" value="200" aria-label="Biru"><output id="bo"></output></label>
+<p>Kode HEX: <input id="hx" class="hx" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Kode HEX"> &nbsp; HSL: <code id="hs"></code></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="color" id="cp" aria-label="Pilih warna sendiri"><button id="cpy">Salin HEX</button><button id="sv">+ Simpan ke palet</button></div>
+<div id="pal" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div>
+</div></div>
+</section>
+
+<section class="slide" aria-label="Roda warna dan harmoni">
+<h2>Harmoni warna dari satu rona</h2>
+<p class="sub">Geser rona. Warna aksen seluruh presentasi ikut berubah.</p>
+<label style="max-width:560px"><span style="width:auto">Rona</span><input type="range" id="hue" min="0" max="359" value="220" aria-label="Rona"><output id="hv"></output></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+<button class="on" data-m="comp">Komplementer</button><button data-m="ana">Analog</button><button data-m="tri">Triadik</button></div>
+<div class="bar" id="harm"></div>
+<p id="hd" class="sub"></p>
+</section>
+
+<section class="slide" aria-label="Psikologi warna">
+<h2>Warna membawa asosiasi</h2>
+<p class="sub">Buka tiap kartu. Maknanya dipengaruhi budaya, jadi uji dengan pengguna sebenarnya.</p>
+<div class="grid">
+<details><summary>Biru</summary><p>Sering dipakai untuk kesan tenang, andal, dan profesional. Umum di aplikasi perbankan dan jejaring sosial.</p></details>
+<details><summary>Merah</summary><p>Menarik perhatian dan memberi rasa mendesak. Cocok untuk peringatan dan tombol aksi, berlebihan untuk teks panjang.</p></details>
+<details><summary>Hijau</summary><p>Diasosiasikan dengan sukses, pertumbuhan, dan alam. Lazim untuk status berhasil.</p></details>
+<details><summary>Kuning</summary><p>Hangat dan mencolok, tetapi di atas putih kontrasnya rendah. Pasangkan dengan teks gelap.</p></details>
+<details><summary>Ungu</summary><p>Memberi kesan kreatif dan premium. Jarang muncul di alam sehingga terasa khas.</p></details>
+<details><summary>Hitam dan putih</summary><p>Netral dan fokus pada konten. Dasar untuk keterbacaan teks.</p></details>
+</div>
+</section>
+
+<section class="slide" aria-label="Kontras dan aksesibilitas">
+<h2>Cek kontras teks</h2>
+<p class="sub">WCAG 2.1 meminta rasio minimal 4,5:1 untuk teks biasa (AA) dan 7:1 untuk level AAA.</p>
+<div class="row">
+<div>
+<label>Teks <input type="color" id="fg" value="#14213d"> <input id="fgh" class="hx" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Kode HEX teks"></label>
+<label>Latar <input type="color" id="bgc" value="#f7d046"> <input id="bgh" class="hx" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Kode HEX latar"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button id="swp">Tukar warna</button><button id="rnd">Acak latar + teks 🎲</button><button id="fix" title="Klik lagi untuk warna lain">Perbaiki otomatis ✨</button><button id="cpc">Salin HEX</button><button id="svp">+ Simpan pasangan</button></div>
+<p style="font-size:34px;font-weight:800;margin:0">Rasio <span id="ratio"></span></p>
+<p id="res"></p>
+<div id="pp" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+<div class="sw" id="prev" style="display:grid;place-items:center;text-align:center;padding:12px;font-size:22px;font-weight:600">Contoh teks pada latar ini</div>
+</div>
+</section>
+
+<section class="slide" aria-label="Studi kasus">
+<h2>Tiga studi kasus</h2>
+<p class="sub">Buka tiap kasus untuk melihat pelajarannya.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+<details><summary>1. Biru di jejaring sosial</summary><p>Facebook dan LinkedIn memakai biru sebagai warna merek utama. Pelajaran: satu warna dominan yang konsisten membuat antarmuka terasa dapat dipercaya dan mudah dikenali.</p></details>
+<details><summary>2. Merah di YouTube dan Netflix</summary><p>Kedua merek memakai merah pada logo dan elemen utama di atas latar netral atau gelap. Pelajaran: warna hangat yang kuat efektif menarik perhatian bila dipakai hemat.</p></details>
+<details><summary>3. Mode gelap dan kontras</summary><p>Banyak aplikasi menyediakan mode gelap dengan palet terpisah, bukan sekadar membalik warna. Pelajaran: setiap tema harus dicek ulang terhadap rasio kontras WCAG. Deck ini juga mengikuti pengaturan terang atau gelap perangkatmu.</p></details>
+</div>
+</section>
+
+<section class="slide" aria-label="Kuis">
+<h2>Kuis singkat</h2>
+<p class="sub" id="qs">Pilih jawaban yang benar.</p>
+<div class="q" id="quiz"></div>
+</section>
+
+<section class="slide" aria-label="Kesimpulan">
+<h2>Kesimpulan</h2>
+<div class="grid">
+<div class="card"><h3>Pilih model yang tepat</h3><p>RGB untuk layar, CMYK untuk cetak, HSL untuk mengatur rona dengan mudah.</p></div>
+<div class="card"><h3>Mulai dari satu rona</h3><p>Turunkan palet dengan aturan harmoni, lalu batasi jumlah warna.</p></div>
+<div class="card"><h3>Selalu cek kontras</h3><p>Warna indah tidak berguna bila teksnya tidak terbaca.</p></div>
+</div>
+</section>
+
+<section class="slide" aria-label="Referensi">
+<h2>Referensi</h2>
+<ul>
+<li>W3C. Web Content Accessibility Guidelines (WCAG) 2.1, kriteria 1.4.3 Contrast (Minimum). <code>w3.org/TR/WCAG21</code></li>
+<li>MDN Web Docs. CSS colors. <code>developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors</code></li>
+<li>Material Design 3. Color system. <code>m3.material.io/styles/color</code></li>
+<li>Itten, J. (1961). The Art of Color. Reinhold Publishing.</li>
+</ul>
+<p class="sub">Terima kasih. Ada pertanyaan?</p>
+</section>
+</main>
+
+<aside id="menu" aria-label="Dashboard slide"><input id="sr" type="search" placeholder="Cari slide" aria-label="Cari slide"><ol id="ml"></ol></aside>
+<div id="bd"></div>
+<header id="mbar">
+<div class="tl"><button id="tr" aria-label="Tutup dashboard" style="background:#ff5f57"></button><button id="ty" aria-label="Buka dashboard" style="background:#febc2e"></button><button id="tg" aria-label="Layar penuh" style="background:#28c840"></button></div>
+<b class="app">Teori Warna</b>
+<button class="mi" id="mb" aria-expanded="false" aria-controls="menu">Dashboard</button>
+<span id="cnt"></span>
+<div class="pbar" aria-hidden="true"><b id="pb"></b></div>
+</header>
+<nav id="dock" aria-label="Navigasi slide">
+<button class="ic nv" id="lp" data-l="Dashboard" aria-label="Buka dashboard slide" style="background:linear-gradient(145deg,#6e7bff,#b05cff)">⊞</button>
+<span class="sep"></span>
+<button class="ic nv" id="prev-b" data-l="Sebelumnya" aria-label="Slide sebelumnya">‹</button>
+<span id="dots" style="display:contents"></span>
+<button class="ic nv" id="next-b" data-l="Berikutnya" aria-label="Slide berikutnya">›</button>
+</nav>
+
+<script>
+var $=function(i){return document.getElementById(i)},S=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+function go(n,upd){n=Math.max(0,Math.min(S.length-1,n));cur=n;S.forEach(function(s,i){s.classList.toggle('on',i===n);s.classList.toggle('past',i<n)});
+$('pb').style.width=((n+1)/S.length*100)+'%';$('cnt').textContent=(n+1)+'/'+S.length;S[n].scrollTop=0;if(window.mn&&mn.classList.contains('open'))tog(false);if(window.dots)mark();
+try{if(upd!==false)history.replaceState(null,'','#s'+(n+1))}catch(e){}}
+$('next-b').onclick=function(){go(cur+1)};$('prev-b').onclick=function(){go(cur-1)};
+document.addEventListener('keydown',function(e){if(/INPUT|SUMMARY/.test(e.target.tagName)&&e.key.indexOf('Arrow')===0&&e.target.type==='range')return;
+if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+var tx=0;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70&&!/range/.test(e.target.type||''))go(cur+(d<0?1:-1))},{passive:true});
+window.addEventListener('hashchange',function(){var m=/^#s(\d+)$/.exec(location.hash);if(m)go(+m[1]-1,false)});
+var m=/^#s(\d+)$/.exec(location.hash);go(m?+m[1]-1:0,false);
+
+/* Model warna */
+var M=[['RGB (Red, Green, Blue)','Model aditif: layar memancarkan cahaya merah, hijau, dan biru. Menyatukan ketiganya penuh menghasilkan putih.','Dipakai untuk: situs web, aplikasi, video. Contoh CSS: rgb(20 90 200)'],
+['CMYK (Cyan, Magenta, Yellow, Key)','Model subtraktif: tinta menyerap cahaya. Hitam (Key) ditambahkan agar cetakan lebih tajam dan hemat tinta.','Dipakai untuk: poster, brosur, kemasan. Warna cetak bisa terlihat lebih redup dari layar.'],
+['HSL (Hue, Saturation, Lightness)','Menggambarkan warna seperti cara manusia berpikir: rona (0 sampai 360 derajat), kejenuhan, dan kecerahan.','Dipakai untuk: menyusun palet dan tema. Contoh CSS: hsl(220 72% 42%)']];
+function mt(k){var d=M[k];$('mt').textContent=d[0];$('mp').textContent=d[1];$('mc').textContent=d[2];
+[].forEach.call(document.querySelectorAll('#mtabs button'),function(b,i){b.classList.toggle('on',i===k)})}
+[].forEach.call(document.querySelectorAll('#mtabs button'),function(b){b.onclick=function(){mt(+b.dataset.k)}});mt(0);
+
+/* RGB mixer */
+function hex(n){return('0'+(+n).toString(16)).slice(-2)}
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0,d=mx-mn;
+if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round((h*60+360)%360)}return[h,Math.round(s*100),Math.round(l*100)]}
+function mix(){var r=$('r').value,g=$('g').value,b=$('b').value,c='#'+hex(r)+hex(g)+hex(b);$('rsw').style.background=c;$('rsw').textContent=c.toUpperCase();$('rsw').style.color=lum(c)>.35?'#14213d':'#fff';$('cp').value=c;
+$('ro').textContent=r;$('go').textContent=g;$('bo').textContent=b;if(document.activeElement!==$('hx'))$('hx').value=c.toUpperCase();var h=rgb2hsl(+r,+g,+b);$('hs').textContent='hsl('+h[0]+' '+h[1]+'% '+h[2]+'%)'}
+['r','g','b'].forEach(function(i){$(i).oninput=mix});mix();
+(function(){var el=$('hx');el.addEventListener('keydown',function(e){e.stopPropagation()});
+function ap(v){$('r').value=parseInt(v.substr(1,2),16);$('g').value=parseInt(v.substr(3,2),16);$('b').value=parseInt(v.substr(5,2),16);mix()}
+el.addEventListener('input',function(){var v=el.value.trim().replace(/^#?/,'#');if(/^#[0-9a-f]{6}$/i.test(v)){el.style.borderColor='';ap(v)}else if(/^#[0-9a-f]{3}$/i.test(v)){el.style.borderColor='';ap('#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3])}else el.style.borderColor='#b3261e'});
+el.addEventListener('blur',function(){el.value=$('cp').value.toUpperCase();el.style.borderColor=''})})();
+$('cp').oninput=function(){var v=this.value;$('r').value=parseInt(v.substr(1,2),16);$('g').value=parseInt(v.substr(3,2),16);$('b').value=parseInt(v.substr(5,2),16);mix()};
+$('cpy').onclick=function(){var t=$('cp').value.toUpperCase(),b=this;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Tersalin '+t},function(){b.textContent=t})}catch(e){b.textContent=t}setTimeout(function(){b.textContent='Salin HEX'},1500)};
+var saved=[];$('sv').onclick=function(){var t=$('cp').value.toUpperCase();if(saved.indexOf(t)>-1||saved.length>=12)return;saved.push(t);drawPal()};
+function drawPal(){$('pal').innerHTML='';saved.forEach(function(t,i){var b=document.createElement('button');b.style.cssText='background:'+t+';color:'+(lum(t)>.35?'#14213d':'#fff')+';border-color:'+t;b.textContent=t;b.title='Klik untuk menghapus';b.onclick=function(){saved.splice(i,1);drawPal()};$('pal').appendChild(b)})}
+function h2x(h,s,l){s/=100;l/=100;var k=function(n){return(n+h/30)%12},a=s*Math.min(l,1-l),f=function(n){return hex(Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))))))};return('#'+f(0)+f(8)+f(4)).toUpperCase()}
+
+/* Harmoni */
+var mode='comp',D={comp:'Komplementer: dua rona berseberangan di roda warna. Kontrasnya kuat, cocok untuk tombol aksi.',ana:'Analog: rona bersebelahan. Hasilnya tenang dan menyatu, cocok untuk latar dan area luas.',tri:'Triadik: tiga rona berjarak sama. Meriah dan seimbang bila satu warna dibuat dominan.'};
+function harm(){var h=+$('hue').value;document.documentElement.style.setProperty('--h',h);$('hv').textContent=h+'°';
+var hs=mode==='comp'?[h,h+180]:mode==='ana'?[h-30,h,h+30]:[h,h+120,h+240];
+$('harm').innerHTML=hs.map(function(x){var c=h2x(((x%360)+360)%360,72,48);return'<i style="background:'+c+';display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.45)">'+c+'</i>'}).join('');
+$('hd').textContent=D[mode]}
+$('hue').oninput=harm;
+[].forEach.call(document.querySelectorAll('[data-m]'),function(b){b.onclick=function(){mode=b.dataset.m;
+[].forEach.call(document.querySelectorAll('[data-m]'),function(x){x.classList.toggle('on',x===b)});harm()}});harm();
+
+/* Kontras */
+function lum(h){var v=[1,3,5].map(function(i){var c=parseInt(h.substr(i,2),16)/255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function con(){var f=$('fg').value,b=$('bgc').value,a=lum(f),c=lum(b),r=(Math.max(a,c)+.05)/(Math.min(a,c)+.05);
+$('ratio').textContent=r.toFixed(2).replace('.',',')+':1';
+function t(ok,l){return'<span class="'+(ok?'ok':'no')+'">'+l+(ok?' lulus':' gagal')+'</span>'}
+$('res').innerHTML=t(r>=4.5,'AA teks biasa')+' · '+t(r>=3,'AA teks besar')+' · '+t(r>=7,'AAA');
+$('prev').style.color=f;$('prev').style.background=b;if(document.activeElement!==$('fgh'))$('fgh').value=f.toUpperCase();if(document.activeElement!==$('bgh'))$('bgh').value=b.toUpperCase()}
+$('fg').oninput=con;$('bgc').oninput=con;con();
+function hxIn(el,tg){el.addEventListener('keydown',function(e){e.stopPropagation()});el.addEventListener('input',function(){var v=el.value.trim().replace(/^#?/,'#');if(/^#[0-9a-f]{6}$/i.test(v)){tg.value=v.toLowerCase();el.style.borderColor='';con()}else if(/^#[0-9a-f]{3}$/i.test(v)){tg.value=('#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3]).toLowerCase();el.style.borderColor='';con()}else el.style.borderColor='#b3261e'});el.addEventListener('blur',function(){el.value=tg.value.toUpperCase();el.style.borderColor=''})}
+hxIn($('fgh'),$('fg'));hxIn($('bgh'),$('bgc'));
+$('swp').onclick=function(){var a=$('fg').value;$('fg').value=$('bgc').value;$('bgc').value=a;con()};
+$('fix').onclick=function(){var bg=$('bgc').value,H=rgb2hsl(parseInt(bg.substr(1,2),16),parseInt(bg.substr(3,2),16),parseInt(bg.substr(5,2),16))[0],bl=lum(bg),off=[0,30,-30,150,180,210,120,240],h=(H+off[Math.floor(Math.random()*off.length)]+360)%360,s=55+Math.floor(Math.random()*40),dir=(bl+.05)/.05>=1.05/(bl+.05)?-1:1,best=null;
+for(var l=50;l>=6&&l<=96;l+=dir*2){var c=h2x(h,s,l),a=lum(c),k=(Math.max(a,bl)+.05)/(Math.min(a,bl)+.05);if(k>=4.5){best=c;if(k>=7)break}}
+$('fg').value=(best||(dir<0?'#000000':'#ffffff')).toLowerCase();con()};
+$('cpc').onclick=function(){var t=$('fg').value.toUpperCase()+' / '+$('bgc').value.toUpperCase(),b=this;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Tersalin'},function(){b.textContent=t})}catch(e){b.textContent=t}setTimeout(function(){b.textContent='Salin HEX'},1500)};
+$('rnd').onclick=function(){$('bgc').value=h2x(Math.floor(Math.random()*360),40+Math.floor(Math.random()*50),12+Math.floor(Math.random()*80)).toLowerCase();$('fix').onclick()};
+var sp=[];$('svp').onclick=function(){var f=$('fg').value,b=$('bgc').value;if(sp.some(function(p){return p.f===f&&p.b===b})||sp.length>=8)return;sp.push({f:f,b:b,r:$('ratio').textContent});drawSp()};
+function drawSp(){var c=$('pp');c.innerHTML='';sp.forEach(function(p){var x=document.createElement('button');x.style.cssText='background:'+p.b+';color:'+p.f+';border-color:'+p.f;x.textContent=p.f.toUpperCase()+' / '+p.b.toUpperCase()+' · '+p.r;x.title='Klik untuk memuat pasangan ini';x.onclick=function(){$('fg').value=p.f;$('bgc').value=p.b;con()};c.appendChild(x)});if(sp.length){var d=document.createElement('button');d.textContent='Hapus semua';d.onclick=function(){sp=[];drawSp()};c.appendChild(d)}}
+
+/* Kuis */
+var Q=[['Model warna mana yang dipakai untuk layar?',['CMYK','RGB','Pantone'],1],
+['Rona yang berseberangan di roda warna disebut?',['Komplementer','Analog','Triadik'],0],
+['Rasio kontras minimal WCAG AA untuk teks biasa?',['2:1','3:1','4,5:1'],2]],sc=0,qi=0;
+function showQ(){var q=$('quiz');if(qi>=Q.length){q.innerHTML='<div class="card" style="max-width:420px"><h3>Skor kamu: '+sc+' dari '+Q.length+'</h3><button id="rs">Ulangi</button></div>';$('qs').textContent='Selesai.';$('rs').onclick=function(){sc=0;qi=0;showQ()};return}
+$('qs').textContent='Pertanyaan '+(qi+1)+' dari '+Q.length;var d=Q[qi];q.innerHTML='<p style="font-weight:600">'+d[0]+'</p>';
+d[1].forEach(function(o,i){var b=document.createElement('button');b.textContent=o;b.onclick=function(){
+[].forEach.call(q.querySelectorAll('button'),function(x,j){x.disabled=true;if(j===d[2])x.classList.add('right')});
+if(i===d[2])sc++;else b.classList.add('wrong');setTimeout(function(){qi++;showQ()},1100)};q.appendChild(b)})}
+showQ();
+
+/* Menu lompat slide */
+var ml=$('ml'),dots=$('dots'),mn=$('menu'),bd=$('bd'),sr=$('sr'),IC=['🎨','🎯','💡','🧬','🎚️','🌈','💭','🔍','🧩','📝','✅','📚'];
+function tog(o){mn.classList.toggle('open',o);bd.classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);if(o){sr.value='';[].forEach.call(ml.children,function(li){li.style.display=''});if(matchMedia('(hover:hover)').matches)sr.focus()}}
+S.forEach(function(s,i){var t=s.getAttribute('aria-label'),bg='linear-gradient(145deg,hsl('+(i*30)+' 85% 62%),hsl('+(i*30+25)+' 80% 46%))',li=document.createElement('li'),b=document.createElement('button'),d=document.createElement('button');
+b.innerHTML='<span class="big" style="background:'+bg+'">'+IC[i]+'</span><span>'+t+'</span>';b.dataset.t=t.toLowerCase();b.onclick=function(){go(i);tog(false)};li.appendChild(b);ml.appendChild(li);
+d.className='ic';d.style.background=bg;d.textContent=IC[i];d.dataset.l=(i+1)+'. '+t;d.setAttribute('aria-label','Ke slide '+(i+1)+': '+t);d.onclick=function(){go(i)};dots.appendChild(d)});
+function opn(){tog(!mn.classList.contains('open'))}
+$('mb').onclick=$('lp').onclick=$('ty').onclick=opn;$('tr').onclick=function(){tog(false)};mn.onclick=function(e){if(e.target===mn)tog(false)};
+$('tg').onclick=function(){try{var d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen()}catch(e){}};
+sr.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')tog(false);if(e.key==='Enter'){var f=[].filter.call(ml.children,function(li){return li.style.display!=='none'})[0];if(f)f.firstChild.click()}});
+sr.oninput=function(){var q=sr.value.toLowerCase();[].forEach.call(ml.children,function(li){li.style.display=li.firstChild.dataset.t.indexOf(q)>-1?'':'none'})};
+var dk=$('dock');dk.addEventListener('mousemove',function(e){if(!matchMedia('(min-width:900px) and (hover:hover)').matches)return;[].forEach.call(dk.querySelectorAll('.ic'),function(b){var r=b.getBoundingClientRect();b.style.setProperty('--s',1+.55*Math.max(0,1-Math.abs(e.clientX-(r.left+r.width/2))/120))})});
+dk.addEventListener('mouseleave',function(){[].forEach.call(dk.querySelectorAll('.ic'),function(b){b.style.removeProperty('--s')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tog(false);if((e.key==='m'||e.key==='M')&&!/INPUT/.test(e.target.tagName))tog(!mn.classList.contains('open'))});
+function mark(){[].forEach.call(ml.querySelectorAll('button'),function(b,i){b.classList.toggle('cur',i===cur);if(i===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});[].forEach.call(dots.children,function(d,i){d.classList.toggle('cur',i===cur)})}
+mark();
+</script>
+</body>
+</html>
