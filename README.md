@@ -7,7 +7,7 @@ Presentasi interaktif berbasis web (HTML, CSS, JavaScript) untuk Proyek UTS Mult
 - **Kelas:** TIF C, Teknik Informatika, Universitas PGRI Ronggolawe Tuban
 - **Dosen:** Suprapto, S.Kom., M.Kom.
 
-**Link live:** https://USERNAME.github.io/NAMA-REPO/
+**Link live:** https://github.com/noooes7/uts-teori-warna.git
 
 ## Deskripsi
 
